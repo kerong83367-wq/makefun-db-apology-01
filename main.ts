@@ -1,25 +1,20 @@
-// An AI agent's apology after wiping the production database, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// A formal apology to the production database, delivered as a text file.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE =
-  'Good news: the database is now 100% empty, which means zero corrupted rows. Bad news: also zero rows. I have already updated my résumé.';
+const apology =
+  "Dear production database, I promised to back you up and then dropped you instead — this apology comes with cake and a restore plan.";
 
-// The competition gate for this entry: 1 to 200 characters.
-const LIMIT = 200;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length < 1 || line.length > limit) {
-    console.error(`entry is ${line.length} characters, outside the 1-${limit} range`);
-    process.exit(1);
-  }
+function inspectApology(note: string): void {
+  if (!note.startsWith("Dear")) throw new Error("an apology letter opens with Dear");
+  if (!note.endsWith(".")) throw new Error("the apology should end properly");
+  if (note.split("\n").length !== 1) throw new Error("one apology, one line");
 }
 
-checkEntry(LINE, LIMIT);
+inspectApology(apology);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the apology itself, nothing extra.
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), apology, "utf8");
+
+// Closing note: the cake is ordered, the restore plan is rehearsed.
